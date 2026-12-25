@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-5">
+
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+
+                    <h1 class="text-center mb-2">
+                        Welcome Back
+                    </h1>
+
+                    <p class="text-muted text-center mb-4">
+                        Sign in to your SecureBlog account.
+                    </p>
+
+                    {% for category, message in
+                        get_flashed_messages(with_categories=true) %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+
+                    <form method="POST"
+                          action="{{ url_for('accounts.login') }}">
+
+                        {{ form.hidden_tag() }}
+
+                        {% for error in form.csrf_token.errors %}
+                            <div class="alert alert-danger">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                        <div class="form-group text-left">
+                            {{ form.email.label }}
+                            {{ form.email(
+                                class="form-control",
+                                placeholder="Enter your email"
+                            ) }}
+
+                            {% for error in form.email.errors %}
+                                <small class="text-danger">
+                                    {{ error }}
+                                </small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-group text-left">
+                            {{ form.password.label }}
+                            {{ form.password(
+                                class="form-control",
+                                placeholder="Enter your password"
+                            ) }}
+
+                            {% for error in form.password.errors %}
+                                <small class="text-danger">
+                                    {{ error }}
+                                </small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-group text-left">
+                            {{ form.mfa_pin.label }}
+                            {{ form.mfa_pin(
+                                class="form-control",
+                                placeholder="Enter your 6-digit MFA code",
+                                autocomplete="one-time-code",
+                                inputmode="numeric"
+                            ) }}
+
+                            {% for error in form.mfa_pin.errors %}
+                                <small class="text-danger">
+                                    {{ error }}
+                                </small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.recaptcha }}
+
+                            {% for error in form.recaptcha.errors %}
+                                <small class="text-danger">
+                                    {{ error }}
+                                </small>
+                            {% endfor %}
+                        </div>
+
+                        {{ form.submit(
+                            class="btn btn-primary btn-block"
+                        ) }}
+
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p>
+                            Don't have an account?
+                            <a href="{{ url_for('accounts.registration') }}">
+                                Register here
+                            </a>
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero text-left">
+    <span class="eyebrow">A SECURITY-FOCUSED BLOG</span>
+    <h1>Ideas worth sharing.<br><span>Security by design.</span></h1>
+    <p>Write, connect and share your thoughts in a blog built with account security in mind.</p>
+    <div class="hero-actions">
+        {% if current_user.is_authenticated %}
+            <a class="btn btn-hero" href="{{ url_for('posts.posts') }}">Explore posts</a>
+            <a class="btn btn-outline-light" href="{{ url_for('posts.create') }}">Create a post</a>
+        {% else %}
+            <a class="btn btn-hero" href="{{ url_for('accounts.registration') }}">Get started</a>
+            <a class="btn btn-outline-light" href="{{ url_for('accounts.login') }}">Sign in</a>
+        {% endif %}
+    </div>
+</section>
+<section class="row mt-4 text-left" aria-label="Blog features">
+    <div class="col-md-4 mb-3"><article class="feature-card"><span class="feature-icon violet" aria-hidden="true">✎</span><h2>Share your ideas</h2><p>Create and publish posts, and explore what others have written.</p></article></div>
+    <div class="col-md-4 mb-3"><article class="feature-card"><span class="feature-icon cyan" aria-hidden="true">✓</span><h2>Account security</h2><p>Multi-factor authentication and password hashing help protect accounts.</p></article></div>
+    <div class="col-md-4 mb-3"><article class="feature-card"><span class="feature-icon pink" aria-hidden="true">◈</span><h2>Your account</h2><p>View your profile and manage your blog posts in one place.</p></article></div>
+</section>
+{% endblock %}

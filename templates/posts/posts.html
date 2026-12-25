@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1 class="text-center">Posts</h1>
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+            <div class="posts-feed">
+
+                <!-- Flash Messages -->
+                <div>
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} mt-3">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endwith %}
+                </div>
+
+                <!-- Posts List -->
+                {% for post in posts %}
+                <div class="card post-card">
+                    <div class="card-header bg-dark text-white">
+                        <h4>{{ post.title }}</h4>
+                        <small>
+                            {{ post.created.strftime('%H:%M:%S %d-%m-%Y') }}<br>
+                            By: {{ post.user.firstname }} {{ post.user.lastname }}
+                        </small>
+                    </div>
+                    <div class="card-body">{{ post.body }}</div>
+                    <div class="card-footer">
+                        <a href="{{ url_for('posts.update', id=post.id) }}" class="btn btn-link">Update</a>
+                        <a href="{{ url_for('posts.delete', id=post.id) }}" class="btn btn-link text-danger">Delete</a>
+                    </div>
+                </div>
+                {% else %}
+                <div class="alert alert-info">No posts yet.</div>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

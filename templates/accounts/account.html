@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>Account Page</h1>
+    {% if current_user.is_authenticated %}
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h4>User Details</h4>
+            </div>
+            <div class="card-body">
+                <p><strong>Account Number (User ID):</strong> {{ user.id }}</p>
+                <p><strong>First Name:</strong> {{ user.firstname }}</p>
+                <p><strong>Last Name:</strong> {{ user.lastname }}</p>
+                <p><strong>Phone Number:</strong> {{ user.phone }}</p>
+            </div>
+        </div>
+        <br>
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h4>Posts Created</h4>
+            </div>
+            <div class="card-body">
+                {% if posts %}
+                    <ul class="list-group">
+                        {% for post in posts %}
+                        <li class="list-group-item">
+                            <strong>{{ post.title }}</strong><br>
+                            <small>{{ post.created.strftime('%H:%M:%S %d-%m-%Y') }}</small>
+                            <p>{{ post.body }}</p>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">No posts created yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning">
+            <p>You are not logged in. Please <a href="{{ url_for('accounts.login') }}">log in</a> to view your account details.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

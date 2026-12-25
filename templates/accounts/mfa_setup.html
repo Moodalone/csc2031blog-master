@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>MFA Setup</h1>
+    <p>Please follow these instructions to set up Multi-Factor Authentication (MFA) for your account:</p>
+    <ol>
+        <li>Download and install an authenticator app (e.g., Google Authenticator, Authy) on your mobile device.</li>
+        <li>Open the authenticator app and select "Add an Account".</li>
+        <li>Scan the following QR code:</li>
+    </ol>
+    <div class="text-center">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ mfa_uri }}" alt="MFA QR Code">
+    </div>
+    <p>Alternatively, enter the following MFA key into your app:</p>
+    <div class="alert alert-info">
+        <strong>MFA Key:</strong> {{ mfa_key }}
+    </div>
+    <p>After adding the MFA key to your authenticator app, you will be able to generate a One-Time Password (OTP) each time you log in.</p>
+    <p>
+        Once you have set up MFA, you can <a href="{{ url_for('accounts.login') }}">log in here</a>.
+    </p>
+</div>
+{% endblock %}
+

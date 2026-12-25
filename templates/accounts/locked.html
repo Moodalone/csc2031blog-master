@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h1>Account Locked</h1>
+    <p>Your account has been locked due to too many failed login attempts.</p>
+    <p>
+        <a href="{{ url_for('accounts.unlock') }}" class="btn btn-primary">
+            Unlock Account
+        </a>
+    </p>
+</div>
+{% endblock %}
